@@ -10,9 +10,11 @@ used to produce values.
 
 You can read more about this in MDN:
 
-Generator function
+[Generator functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*)
 
-Generator
+[Generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator)
+
+Also you can watch [this](http://www.youtube.com/watch?v=qbKWsbJ76-s) great introductory video
 
 ## Usage
 
@@ -116,9 +118,15 @@ filename: function* () {
 }
 ```
 
-Here result is an **object** with the `req` and `file` properties.
+Here `result` is an **array** with the `req` and `file` objects in the 0 and 1 indexes.
 
-This code sample reads the values on invocation and re-enter
+Q: Why the result is an array? An object wouldn't be better?
+
+A: Because you are using ES6 features you can also use 
+[destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)
+ to assign those values producing cleaner code
+
+Compare
 
 ```javascript
 const storage = new GridFSStorage({
@@ -136,6 +144,21 @@ const storage = new GridFSStorage({
 });
 ```
 
+with
+
+```javascript
+const storage = new GridFSStorage({
+    ...
+    filename: function* (req, file) {
+      ... 
+      // here variables are automatically reasigned
+      // with each value from the array
+      [req, file] = yield 'name' + counter;
+    }
+    ...
+});
+```
+
 Q: What happens if I finish the generator?
 
 A: All subsequent uploads will fail with an error.
@@ -145,17 +168,27 @@ Q: Can I call `return` inside the generator?
 A: Don't do that. This will finish the generator with the value returned.
 If you want to skip to the next iteration you can `yield` again.
 
-Q: Can I `yield` a Promise?
+Q: Why there is no callback with generators? What if I need to do some async?
 
-A: Yes. Returning promises is supported in generators and regular functions.
+A: Generators by default are syncronous because `yield` cannot be written inside
+anything that is not a generator function. 
+
+```javascript
+// This fails with the error: Unexpected strict mode reserved word
+function* fail (cb) {
+  setTimeout(function() {
+    yield 1;
+    cb();
+  })
+}
+```
+
+But the good news is that you can `yield` 
+a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) 
+and this will wait for the 
+promise to resolve or reject to produce a value
 
 Q: I tried to use a generator function but got an error. What happened?
 
 A: You must have node version 6 or greater to use them. You also need 
-version 1.2.0 or greater of this module.
-
-
-
-
-
-
+version 1.2.0 or greater of this module. Currently polyfills are not supported.

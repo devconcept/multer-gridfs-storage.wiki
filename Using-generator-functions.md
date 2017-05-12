@@ -12,8 +12,6 @@ You can read more about this in MDN:
 
 [Generators][2]
 
-Also you can watch [this][3] great introductory video
-
 ## Usage
 
 This module accepts a generator function in many of its configuration properties.

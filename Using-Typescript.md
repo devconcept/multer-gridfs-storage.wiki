@@ -1,5 +1,3 @@
-# Using typescript
-
 Typings for this module can be installed using npm
 
 ```bash
@@ -31,7 +29,7 @@ opts = {
 };
 ```
 
-The `UrlStorageOptions` interface requires a `url` property of type `string`.
+The `UrlStorageOptions` interface requires a `url` property expecting a `string`.
 
 ```typescript
 let opts: GridFSStorage.UrlStorageOptions;

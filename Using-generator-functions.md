@@ -90,7 +90,7 @@ filename: function* () {
 
 A: This is how you write an infinite generator function. This code will exit the function 
 as soon as it reaches the `yield` statement. You can also write `for(;;) {}` 
-or any other loop. As long as the `yield` is inside the loop and 
+or any other loop statement. As long as the `yield` is inside the loop and 
 this continues to iterate indefinitely everything will be fine.
 
 Q: I need the `request` and the `file` objects. How can I get those? 
@@ -110,7 +110,7 @@ can be obtained as the result of the call
 
 ```javascript
 filename: function* () {
-  let result = yield...
+  let result = yield ...
 }
 ```
 
@@ -118,9 +118,7 @@ Here `result` is an **array** with the `req` and `file` objects in the 0 and 1 i
 
 Q: Why the result is an array? An object wouldn't be better?
 
-A: Because you are using ES6 features you can also use 
-[destructuring][4]
- to assign those values producing cleaner code
+A: Because you are using ES6 features you can also use [destructuring][3] to assign those values producing cleaner code
 
 Compare
 
@@ -170,7 +168,7 @@ A: Generators by default are syncronous because `yield` cannot be written inside
 anything that is not a generator function. 
 
 ```javascript
-// This fails with the error: Unexpected strict mode reserved word
+// This fails with a Syntax Error: Unexpected strict mode reserved word
 function* fail (cb) {
   setTimeout(function() {
     yield 1;
@@ -179,8 +177,7 @@ function* fail (cb) {
 }
 ```
 
-But the good news is that you can `yield` 
-a [Promise][5]
+But the good news is that you can `yield` a [Promise][4]
 and this will wait for the 
 promise to resolve or reject to produce a value
 
@@ -191,6 +188,5 @@ version 1.2.0 or greater of this module. Currently polyfills are not supported.
 
 [1]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function* "Generator function"
 [2]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator "Generator"
-[3]: https://www.youtube.com/watch?v=qbKWsbJ76-s "Forbes Lindesey - Promises and Generators: control flow utopia"
-[4]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment "Destructuring assignment"
-[5]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise "Promise"
+[3]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment "Destructuring assignment"
+[4]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise "Promise"

@@ -12,7 +12,11 @@ If you are upgrading to the version 2 read
 
 To find information about the v1.x release choose any of the following topics
 
-- [Get started guide](https://github.com/devconcept/multer-gridfs-storage/wiki/Guide)
+- [Get started guide](https://github.com/devconcept/multer-gridfs-storage/wiki/v1.x---Guide)
 
-- [Using promises](https://github.com/devconcept/multer-gridfs-storage/wiki/Using-promises)
+- [Using generators](https://github.com/devconcept/multer-gridfs-storage/wiki/v1.x---Using-generators)
+
+- [Using promises](https://github.com/devconcept/multer-gridfs-storage/wiki/v1.x---Using-promises)
+
+- [Using typescript](https://github.com/devconcept/multer-gridfs-storage/wiki/v1.x-Typescript)
 

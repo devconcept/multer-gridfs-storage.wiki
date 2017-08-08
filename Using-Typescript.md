@@ -4,8 +4,7 @@ Typings for this module can be installed using npm
 $ npm install @types/multer-gridfs-storage --save
 ```
 
-When using typescript the module export a `class` definition 
-named `MulterGridfsStorage`.
+When using typescript the module export a `class` definition named `MulterGridfsStorage`.
 
 You can use `import` and write your own name for it
 
@@ -14,28 +13,47 @@ import * as GridFSStorage from 'multer-gridfs-storage';
 ```
 
 ```typescript
-let gfsCtr = new GridFSStorage({ ... });
+let storage = new GridFSStorage({ ... });
 ```
  
-It also exports two interfaces that can be used for the options object 
+It exports two interfaces that can be used for the options object 
 
-The `GfsStorageOptions` interface requires a `gfs` property expecting a
-`Promise<Grid>` or a `Grid` object installable from `@types/gridfs-stream`.
+The `DbStorageOptions` interface requires a `db` property expecting a `Promise<Db>` or a `Db` object installable from `@types/mongodb`.
 
 ```typescript
-let opts: GridFSStorage.GfsStorageOptions;
+let opts: GridFSStorage.DbStorageOptions;
 opts = {
-  gfs: ...
+  db: new Db('database', new Server('yourhost', 27017))
 };
 ```
 
-The `UrlStorageOptions` interface requires a `url` property expecting a `string`.
+or
+
+```typescript
+let opts: GridFSStorage.DbStorageOptions;
+opts = {
+  db: MongoClient.connect('mongodb://yourhost:27017/database')
+};
+```
+
+The `UrlStorageOptions` interface requires a `url` property expecting a `string` and an optional connectionOpts to customize the internal connection.
 
 ```typescript
 let opts: GridFSStorage.UrlStorageOptions;
 opts = {
-  url: 'mongodb://address'
+  url: 'mongodb://yourhost:27017/database'
 };
 ```
 
-All the other configurations are optional.
+The return type of the file option is also exported as `FileConfig` with the following signature or optionally a promise that resolves with that interface.
+
+```typescript
+interface FileConfig {
+  filename?: string;
+  id?: any;
+  metadata?: any;
+  chunkSize?: number;
+  bucketName?: string;
+  contentType?: string;
+}
+```

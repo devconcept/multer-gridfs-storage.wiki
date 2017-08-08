@@ -12,7 +12,7 @@ If you are upgrading to the version 2 read
 
 To find information about the v1.x release choose any of the following topics
 
-[Get started guide](https://github.com/devconcept/multer-gridfs-storage/wiki/Guide)
+- [Get started guide](https://github.com/devconcept/multer-gridfs-storage/wiki/Guide)
 
 - [Using promises](https://github.com/devconcept/multer-gridfs-storage/wiki/Using-promises)
 
